@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frecuencia y Tono: Acústica y Percepción del Sonido</title>
+  <meta name="description"
+    content="Presentación interactiva sobre los fundamentos de la frecuencia física y la percepción del tono sonoro.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Top Navigation & Controls Bar -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-icon">🔊</span>
+      <div class="brand-title">
+        <h1>Acústica Física & Psicoacústica</h1>
+        <span class="brand-subtitle">Frecuencia & Tono</span>
+      </div>
+    </div>
+
+    <div class="nav-controls">
+      <button id="btn-overview" class="icon-btn" title="Vista general de diapositivas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
+        </svg>
+        <span>Índice</span>
+      </button>
+      <button id="btn-audio-toggle" class="icon-btn highlight" title="Activar/Desactivar Sonido Audio API">
+        <svg id="audio-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+        </svg>
+        <span id="audio-status-text">Audio Listo</span>
+      </button>
+      <button id="btn-fullscreen" class="icon-btn" title="Pantalla completa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide Container -->
+  <main class="presentation-stage">
+
+    <!-- Slide 1: Portada -->
+    <section class="slide active" id="slide-1">
+      <div class="slide-content hero-slide">
+        <div class="hero-text">
+          <div class="badge neon-badge">Presentación interactiva de física</div>
+          <h2 class="hero-title">Frecuencia <span class="gradient-text">&</span> Tono</h2>
+          <p class="hero-desc">
+            Una inmersión interactiva en la magnitud física de las ondas sonoras y la percepción psicológica de la
+            altura del sonido.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="goToSlide(2)">Iniciar Presentación →</button>
+            <button class="btn btn-glass" onclick="goToSlide(6)">Ir al Lab Sintetizador 🎛️</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image-wrapper">
+            <img src="hero_wave.png" alt="Ondas acústicas y espectro" class="hero-img">
+            <div class="glass-overlay-card">
+              <span class="pulse-dot"></span> 1 Hz = 1 ciclo / segundo
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: ¿Qué es la Frecuencia? -->
+    <section class="slide" id="slide-2">
+      <div class="slide-content split-layout">
+        <div class="col-text">
+          <div class="slide-header">
+            <span class="section-tag">01. Magnitud Física</span>
+            <h2>¿Qué es la Frecuencia?</h2>
+          </div>
+          <p class="lead-text">
+            La <strong>frecuencia (f)</strong> es la medida objetiva de cuántos ciclos completos realiza una onda
+            sonora en el transcurso de <strong>un segundo</strong>.
+          </p>
+          <div class="card-grid-vertical">
+            <div class="info-card">
+              <div class="info-icon">⚡</div>
+              <div>
+                <h4>Unidad de Medida: El Hercio (Hz)</h4>
+                <p>Nombrado en honor a Heinrich Hertz. 1 Hz = 1 ciclo completo/segundo. Un ciclo
+                  comprende una <em>compresión</em> y una <em>rarefacción</em> del medio.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">📐</div>
+              <div>
+                <h4>Relación con la Longitud de Onda</h4>
+                <p>Ecuación fundamental de onda: <span class="formula">λ = v / f</span> (donde v es la
+                  velocidad del sonido ≈ 343 m/s). A mayor frecuencia, menor es la longitud de onda.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-interactive">
+          <div class="interactive-box">
+            <h3>Simulador de Onda Senoidal en Vivo</h3>
+            <p class="sub-hint">Ajusta la frecuencia para observar la velocidad de vibración y densidad espacial de la
+              onda.</p>
+            <div class="canvas-container">
+              <canvas id="canvas-wave-sim" width="500" height="200"></canvas>
+            </div>
+            <div class="controls-row">
+              <label for="slider-freq-sim">Frecuencia: <span id="val-freq-sim">5 Hz</span></label>
+              <input type="range" id="slider-freq-sim" min="1" max="25" value="5" step="0.5">
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-play-sim-tone">🔊 Escuchar Tono Simulado</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: ¿Qué es el Tono? -->
+    <section class="slide" id="slide-3">
+      <div class="slide-content split-layout">
+        <div class="col-interactive">
+          <div class="img-card-container">
+            <img src="tono.jpg" alt="Demostración de Tono" class="slide-photo">
+            <div class="photo-caption">Sensación auditiva de la altura tonal (Graves vs Agudos)</div>
+          </div>
+        </div>
+
+        <div class="col-text">
+          <div class="slide-header">
+            <span class="section-tag">02. Sensación Psicoacústica</span>
+            <h2>¿Qué es el Tono?</h2>
+          </div>
+          <p class="lead-text">
+            El <strong>tono</strong> es la interpretación <em>cualitativa</em> y subjetiva que nuestro cerebro le da a
+            la frecuencia de una onda sonora. Es la propiedad que nos permite ordenar los sonidos en una escala lineal
+            de <strong>graves a agudos</strong>.
+          </p>
+
+          <div class="comparison-grid">
+            <div class="compare-card low">
+              <div class="compare-header">
+                <span class="type-badge">Frecuencias Bajas</span>
+                <h3>Sonidos Graves</h3>
+              </div>
+              <ul>
+                <li>Vibraciones lentas (pocos Hz).</li>
+                <li>Descriptores: <em>"Gordo", "con cuerpo", "profundo"</em>.</li>
+                <li>Ejemplo: Bombo de batería, bajo eléctrico, el retumbo de un trueno.</li>
+              </ul>
+            </div>
+
+            <div class="compare-card high">
+              <div class="compare-header">
+                <span class="type-badge">Frecuencias Altas</span>
+                <h3>Sonidos Agudos</h3>
+              </div>
+              <ul>
+                <li>Vibraciones rápidas (muchos Hz).</li>
+                <li>Descriptores: <em>"Brillante", "cristalino", "agudo"</em>.</li>
+                <li>Ejemplo: Platillos, silbato, canto de un pájaro.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-note">
+            💡 <strong>Diferencia Clave:</strong> La <em>frecuencia</em> es la magnitud física medible con instrumentos;
+            el <em>tono</em> es la experiencia perceptual en el oído y cerebro humano.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: La Octava y Escala Logarítmica -->
+    <section class="slide" id="slide-4">
+      <div class="slide-content">
+        <div class="slide-header text-center">
+          <span class="section-tag">03. Relaciones Musicales</span>
+          <h2>La Octava y la Percepción Logarítmica</h2>
+          <p class="section-desc">El oído humano percibe las alturas de los sonidos en proporciones geométricas
+            (relación 2:1).</p>
+        </div>
+
+        <div class="octave-showcase">
+          <div class="octave-explanation">
+            <div class="math-badge">Proporción: f_final = 2 × f_inicial</div>
+            <p>
+              Una <strong>octava</strong> es el intervalo que separa a dos frecuencias donde la frecuencia superior es
+              exactamente el <strong>doble</strong> de la inferior. Debido al funcionamiento de la cóclea, percibimos
+              esta duplicación como la misma nota en una altura superior.
+            </p>
+          </div>
+
+          <div class="octave-keys-grid">
+            <div class="octave-card" onclick="playOctaveNote(110, 'La2')">
+              <span class="note-name">La 2</span>
+              <span class="note-freq">110 Hz</span>
+              <span class="note-play">▶ Escuchar</span>
+            </div>
+            <div class="octave-card" onclick="playOctaveNote(220, 'La3')">
+              <span class="note-name">La 3</span>
+              <span class="note-freq">220 Hz</span>
+              <span class="note-play">▶ Escuchar</span>
+            </div>
+            <div class="octave-card highlight-octave" onclick="playOctaveNote(440, 'La4')">
+              <span class="note-name">La 4 (A440)</span>
+              <span class="note-freq">440 Hz</span>
+              <span class="note-play">▶ Escuchar</span>
+            </div>
+            <div class="octave-card" onclick="playOctaveNote(880, 'La5')">
+              <span class="note-name">La 5</span>
+              <span class="note-freq">880 Hz</span>
+              <span class="note-play">▶ Escuchar</span>
+            </div>
+            <div class="octave-card" onclick="playOctaveNote(1760, 'La6')">
+              <span class="note-name">La 6</span>
+              <span class="note-freq">1760 Hz</span>
+              <span class="note-play">▶ Escuchar</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary" onclick="playOctaveSequence()">🎼 Reproducir Arpegio Ascendente de
+            Octavas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Rango Auditivo Humano -->
+    <section class="slide" id="slide-5">
+      <div class="slide-content split-layout">
+        <div class="col-text">
+          <div class="slide-header">
+            <span class="section-tag">04. Espectro Audible</span>
+            <h2>Rango Auditivo Humano & Bandas</h2>
+          </div>
+          <p>
+            El oído humano sano percibe frecuencias comprendidas entre <strong>20 Hz y 20.000 Hz (20 kHz)</strong>.
+          </p>
+
+          <div class="freq-bands-stack">
+            <div class="band-row low-band">
+              <div class="band-range">20 Hz - 250 Hz</div>
+              <div class="band-info">
+                <strong>Frecuencias Bajas (Graves):</strong> Subgraves y graves. Proporcionan potencia y cuerpo.
+              </div>
+            </div>
+            <div class="band-row mid-band">
+              <div class="band-range">250 Hz - 4 kHz</div>
+              <div class="band-info">
+                <strong>Frecuencias Medias:</strong> Rango de máxima sensibilidad humana. Claves para la claridad de la
+                voz humana.
+              </div>
+            </div>
+            <div class="band-row high-band">
+              <div class="band-range">4 kHz - 20 kHz</div>
+              <div class="band-info">
+                <strong>Frecuencias Altas (Agudos):</strong> Detalle, brillo y presencia de armónicos superiores.
+              </div>
+            </div>
+          </div>
+
+          <div class="out-range-grid">
+            <div class="out-box">
+              <h5>🦇 Infrasonido (&lt; 20 Hz)</h5>
+              <p>Ondas muy lentas. Usadas en sismología y detección estructural.</p>
+            </div>
+            <div class="out-box">
+              <h5>🐬 Ultrasonido (&gt; 20 kHz)</h5>
+              <p>Ondas ultra rápidas. Usadas en ecografía médica y sonar náutico.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-interactive">
+          <div class="img-card-container">
+            <img src="frecuencia.jpg" alt="Escala de frecuencias" class="slide-photo">
+            <div class="photo-caption">División del espectro audible y bandas de octavas</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Slide 6: Laboratorio Interactivo Web Audio Synthesizer -->
+    <section class="slide" id="slide-6">
+      <div class="slide-content">
+        <div class="slide-header text-center">
+          <span class="section-tag">05. Experimentación en Vivo</span>
+          <h2>Laboratorio de Acústica e Interacción</h2>
+          <p class="section-desc">Modula la frecuencia, forma de onda y escucha la respuesta en tiempo real.</p>
+        </div>
+
+        <div class="synth-lab-grid">
+          <div class="synth-controls-panel">
+            <div class="ctrl-group">
+              <label for="synth-freq">Frecuencia Principal: <strong id="synth-freq-val">440 Hz</strong></label>
+              <input type="range" id="synth-freq" min="50" max="3000" value="440" step="1">
+            </div>
+
+            <div class="ctrl-group">
+              <label>Forma de Onda:</label>
+              <div class="btn-group-toggle">
+                <button class="btn-toggle active" onclick="setSynthWave('sine', this)">Seno</button>
+                <button class="btn-toggle" onclick="setSynthWave('square', this)">Cuadrada</button>
+                <button class="btn-toggle" onclick="setSynthWave('sawtooth', this)">Sierra</button>
+                <button class="btn-toggle" onclick="setSynthWave('triangle', this)">Triángulo</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <label for="synth-filter">Filtro de Frecuencia Corte (LPF): <strong id="synth-filter-val">2000
+                  Hz</strong></label>
+              <input type="range" id="synth-filter" min="100" max="8000" value="2000" step="50">
+            </div>
+
+            <div class="synth-actions">
+              <button class="btn btn-primary btn-lg" id="btn-synth-toggle" onclick="toggleSynthMaster()">
+                <span>⚡ Encender Sintetizador</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="synth-visualizer-panel">
+            <h4>Osciloscopio & Analizador Espectral</h4>
+            <div class="canvas-synth-wrapper">
+              <canvas id="canvas-synth-scope" width="500" height="220"></canvas>
+            </div>
+            <div class="status-indicator">
+              <span class="led-dot" id="synth-led"></span>
+              <span id="synth-status-msg">Sintetizador listo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Quiz & Conclusiones -->
+    <section class="slide" id="slide-7">
+      <div class="slide-content">
+        <div class="slide-header text-center">
+          <span class="section-tag">06. Evaluación & Síntesis</span>
+          <h2>Evaluación Interactiva y Conclusiones</h2>
+          <p class="section-desc">Pon a prueba lo aprendido sobre Frecuencia y Tono.</p>
+        </div>
+
+        <div class="quiz-container">
+          <div class="quiz-card" id="quiz-box">
+            <div class="quiz-question" id="quiz-q-title">Pregunta 1 de 3</div>
+            <p class="quiz-text" id="quiz-q-text">Cargando pregunta...</p>
+            <div class="quiz-options" id="quiz-options">
+              <!-- Options generated via JS -->
+            </div>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Overview Modal / Drawer -->
+  <div id="overview-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Índice de Diapositivas</h3>
+        <button class="close-btn" onclick="toggleOverviewModal()">✕</button>
+      </div>
+      <div class="slides-grid-nav" id="slides-grid-nav">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Control Bar -->
+  <footer class="footer-bar">
+    <div class="slide-counter">
+      <span id="current-slide-num">01</span> / <span id="total-slides-num">07</span>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="progress-bar"></div>
+    </div>
+
+    <div class="stage-nav-btns">
+      <button id="btn-prev-slide" class="nav-btn" onclick="prevSlide()">← Anterior</button>
+      <button id="btn-next-slide" class="nav-btn primary" onclick="nextSlide()">Siguiente →</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
